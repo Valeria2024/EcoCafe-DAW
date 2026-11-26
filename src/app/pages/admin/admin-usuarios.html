@@ -1,0 +1,32 @@
+<div class="panel-card">
+  <h2 class="panel-titulo">Usuarios registrados (clientes)</h2>
+
+  @if (datos.usuarios().length === 0) {
+    <p class="vacio">No hay usuarios registrados.</p>
+  } @else {
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Apellidos</th>
+            <th scope="col">Correo</th>
+            <th scope="col"><span class="sr-only">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (u of datos.usuarios(); track u.id) {
+            <tr>
+              <td>{{ u.nombre }}</td>
+              <td>{{ u.apellidos }}</td>
+              <td>{{ u.correo }}</td>
+              <td class="acciones">
+                <button type="button" class="btn-peligro" (click)="eliminar(u)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

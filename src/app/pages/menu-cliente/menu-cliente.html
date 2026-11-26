@@ -1,0 +1,15 @@
+<section class="vista">
+  <h1 class="vista-titulo">Menú del Día (Vista Cliente)</h1>
+  <p class="subtitle">Realiza tu pedido y apoya el consumo ecológico.</p>
+
+  <div class="productos-grid">
+    @for (prod of productos; track prod.nombre) {
+      <div class="producto-card">
+        <div class="img-placeholder" aria-hidden="true">☕</div>
+        <h4>{{ prod.nombre }}</h4>
+        <span class="precio">${{ prod.precio }} MXN</span>
+        <button type="button" class="btn-agregar" (click)="ordenar(prod)">Pedir</button>
+      </div>
+    }
+  </div>
+</section>

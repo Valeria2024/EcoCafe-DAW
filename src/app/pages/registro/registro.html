@@ -1,0 +1,127 @@
+<section class="auth-wrapper">
+  <div class="auth-card auth-card-ancha">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🌿</span>
+      <span class="brand-name">EcoCafé</span>
+    </div>
+
+    <h1 class="auth-title">Crear cuenta</h1>
+    <p class="subtitle">Completa tus datos para registrarte como cliente.</p>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input
+            id="nombre"
+            type="text"
+            formControlName="nombre"
+            placeholder="Tu nombre"
+            autocomplete="given-name"
+            [attr.aria-invalid]="nombre.invalid && (nombre.touched || nombre.dirty)"
+            aria-describedby="nombre-error"
+          />
+          <div id="nombre-error" class="error" role="alert">
+            @if (nombre.invalid && (nombre.touched || nombre.dirty)) {
+              @if (nombre.hasError('required')) {
+                Escribe tu nombre.
+              } @else {
+                Solo se permiten letras.
+              }
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="apellidos">Apellidos</label>
+          <input
+            id="apellidos"
+            type="text"
+            formControlName="apellidos"
+            placeholder="Tus apellidos"
+            autocomplete="family-name"
+            [attr.aria-invalid]="apellidos.invalid && (apellidos.touched || apellidos.dirty)"
+            aria-describedby="apellidos-error"
+          />
+          <div id="apellidos-error" class="error" role="alert">
+            @if (apellidos.invalid && (apellidos.touched || apellidos.dirty)) {
+              @if (apellidos.hasError('required')) {
+                Escribe tus apellidos.
+              } @else {
+                Solo se permiten letras.
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="correo">Correo electrónico</label>
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          placeholder="nombre@correo.com"
+          autocomplete="email"
+          [attr.aria-invalid]="correo.invalid && (correo.touched || correo.dirty)"
+          aria-describedby="correo-error"
+        />
+        <div id="correo-error" class="error" role="alert">
+          @if (correo.invalid && (correo.touched || correo.dirty)) {
+            @if (correo.hasError('required')) {
+              Escribe tu correo electrónico.
+            } @else {
+              Ingresa un correo válido, con arroba y terminación (ej. nombre&#64;correo.com).
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <div class="input-group">
+          <input
+            id="contrasena"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            formControlName="contrasena"
+            placeholder="Crea una contraseña"
+            autocomplete="new-password"
+            [attr.aria-invalid]="contrasena.invalid && (contrasena.touched || contrasena.dirty)"
+            aria-describedby="contrasena-reglas"
+          />
+          <button
+            type="button"
+            class="btn-toggle"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            {{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+
+        <ul id="contrasena-reglas" class="reglas">
+          @for (regla of reglas(); track regla.texto) {
+            <li
+              [class.cumple]="regla.cumple"
+              [class.falla]="!regla.cumple && contrasena.touched && contrasena.value.length > 0"
+            >
+              {{ regla.texto }}
+            </li>
+          }
+        </ul>
+        <div class="error" role="alert">
+          @if (contrasena.touched && contrasena.hasError('required')) {
+            Escribe una contraseña.
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Crear cuenta</button>
+    </form>
+
+    <p class="auth-footer">
+      ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+    </p>
+    <p class="auth-back"><a routerLink="/">← Volver al inicio</a></p>
+  </div>
+</section>

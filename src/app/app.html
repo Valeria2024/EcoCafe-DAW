@@ -1,0 +1,19 @@
+<!-- Barra de navegación: solo aparece cuando hay una sesión iniciada -->
+@if (auth.logueado()) {
+  <header class="navbar">
+    <div class="logo-container">
+      <span class="logo-icon">🌿</span>
+      <h2>EcoCafé - {{ titulo() }}</h2>
+    </div>
+    <div class="navbar-user">
+      @if (auth.usuario()) {
+        <span class="navbar-correo">{{ auth.usuario() }}</span>
+      }
+      <button type="button" class="btn-logout" (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+  </header>
+}
+
+<main class="main-container">
+  <router-outlet />
+</main>

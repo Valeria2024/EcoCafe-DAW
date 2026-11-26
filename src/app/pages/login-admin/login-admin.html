@@ -1,0 +1,63 @@
+<section class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🌿</span>
+      <span class="brand-name">EcoCafé</span>
+    </div>
+
+    <h1 class="auth-title">Acceso de administrador</h1>
+    <p class="subtitle">Ingresa tu usuario y contraseña de administrador.</p>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="field">
+        <label for="usuario">Usuario</label>
+        <input
+          id="usuario"
+          type="text"
+          formControlName="usuario"
+          placeholder="Usuario de administrador"
+          autocomplete="username"
+          [attr.aria-invalid]="usuario.invalid && (usuario.touched || usuario.dirty)"
+          aria-describedby="usuario-error"
+        />
+        <div id="usuario-error" class="error" role="alert">
+          @if (usuario.invalid && (usuario.touched || usuario.dirty)) {
+            Escribe tu usuario.
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <div class="input-group">
+          <input
+            id="contrasena"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            formControlName="contrasena"
+            placeholder="Tu contraseña"
+            autocomplete="current-password"
+            [attr.aria-invalid]="contrasena.invalid && (contrasena.touched || contrasena.dirty)"
+            aria-describedby="contrasena-error"
+          />
+          <button
+            type="button"
+            class="btn-toggle"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            {{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <div id="contrasena-error" class="error" role="alert">
+          @if (contrasena.invalid && (contrasena.touched || contrasena.dirty)) {
+            Escribe tu contraseña.
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Iniciar sesión</button>
+    </form>
+
+    <p class="auth-back"><a routerLink="/">← Volver al inicio</a></p>
+  </div>
+</section>

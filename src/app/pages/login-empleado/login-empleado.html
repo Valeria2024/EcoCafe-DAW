@@ -1,0 +1,77 @@
+<section class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🌿</span>
+      <span class="brand-name">EcoCafé</span>
+    </div>
+
+    <h1 class="auth-title">Acceso de empleado</h1>
+    <p class="subtitle">Ingresa el ID y la contraseña que te asignó el administrador.</p>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="field">
+        <label for="idEmpleado">ID de empleado</label>
+        <input
+          id="idEmpleado"
+          type="text"
+          inputmode="numeric"
+          formControlName="idEmpleado"
+          placeholder="8 dígitos"
+          autocomplete="username"
+          [attr.maxlength]="largoId"
+          (input)="soloDigitos($event)"
+          [attr.aria-invalid]="idEmpleado.invalid && (idEmpleado.touched || idEmpleado.dirty)"
+          aria-describedby="id-hint id-error"
+        />
+        <div id="id-hint" class="hint">Número de exactamente 8 dígitos.</div>
+        <div id="id-error" class="error" role="alert">
+          @if (idEmpleado.invalid && (idEmpleado.touched || idEmpleado.dirty)) {
+            @if (idEmpleado.hasError('required')) {
+              Escribe tu ID de empleado.
+            } @else {
+              El ID debe tener exactamente 8 dígitos (solo números).
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <div class="input-group">
+          <input
+            id="contrasena"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            formControlName="contrasena"
+            placeholder="8 caracteres"
+            autocomplete="current-password"
+            [attr.maxlength]="largoContrasena"
+            [attr.aria-invalid]="contrasena.invalid && (contrasena.touched || contrasena.dirty)"
+            aria-describedby="contrasena-hint contrasena-error"
+          />
+          <button
+            type="button"
+            class="btn-toggle"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            {{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <div id="contrasena-hint" class="hint">Exactamente 8 caracteres, sin espacios.</div>
+        <div id="contrasena-error" class="error" role="alert">
+          @if (contrasena.invalid && (contrasena.touched || contrasena.dirty)) {
+            @if (contrasena.hasError('required')) {
+              Escribe tu contraseña.
+            } @else {
+              La contraseña debe tener exactamente 8 caracteres (sin espacios).
+            }
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Iniciar sesión</button>
+    </form>
+
+    <p class="auth-back"><a routerLink="/">← Volver al inicio</a></p>
+  </div>
+</section>

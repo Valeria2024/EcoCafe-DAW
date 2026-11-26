@@ -1,0 +1,22 @@
+<section class="admin">
+  <h1 class="vista-titulo">Panel de Administración</h1>
+  <p class="subtitle">Gestiona los usuarios, empleados y pedidos de EcoCafé.</p>
+
+  <nav class="tabs" aria-label="Secciones de administración">
+    <a class="tab" routerLink="usuarios" routerLinkActive="activa" ariaCurrentWhenActive="page">
+      <span aria-hidden="true">👥</span> Administrar usuarios
+    </a>
+    <a class="tab" routerLink="empleados" routerLinkActive="activa" ariaCurrentWhenActive="page">
+      <span aria-hidden="true">👨‍🍳</span> Administrar empleados
+    </a>
+    <a class="tab" routerLink="pedidos" routerLinkActive="activa" ariaCurrentWhenActive="page">
+      <span aria-hidden="true">📋</span> Administrar pedidos
+    </a>
+  </nav>
+
+  <div class="alert alert-info" role="note">
+    Los datos que ves aquí son de ejemplo todavia hasta meter base de datos se borran y se agaarra de ahi
+  </div>
+
+  <router-outlet />
+</section>

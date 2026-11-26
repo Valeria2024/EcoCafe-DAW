@@ -1,0 +1,81 @@
+<section class="auth-wrapper">
+  <div class="auth-card">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🌿</span>
+      <span class="brand-name">EcoCafé</span>
+    </div>
+
+    <h1 class="auth-title">Iniciar sesión</h1>
+    <p class="subtitle">Ingresa tus datos para acceder como cliente.</p>
+
+    @if (registroExitoso) {
+      <div class="alert alert-ok" role="status">
+        ¡Cuenta creada con éxito! Ahora inicia sesión con tu correo y contraseña.
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="field">
+        <label for="correo">Correo electrónico</label>
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          placeholder="nombre@correo.com"
+          autocomplete="email"
+          [attr.aria-invalid]="correo.invalid && (correo.touched || correo.dirty)"
+          aria-describedby="correo-error"
+        />
+        <div id="correo-error" class="error" role="alert">
+          @if (correo.invalid && (correo.touched || correo.dirty)) {
+            @if (correo.hasError('required')) {
+              Escribe tu correo electrónico.
+            } @else {
+              Ingresa un correo válido, con arroba y terminación (ej. nombre&#64;correo.com).
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <div class="input-group">
+          <input
+            id="contrasena"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            formControlName="contrasena"
+            placeholder="Tu contraseña"
+            autocomplete="current-password"
+            [attr.aria-invalid]="contrasena.invalid && (contrasena.touched || contrasena.dirty)"
+            aria-describedby="contrasena-error"
+          />
+          <button
+            type="button"
+            class="btn-toggle"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            {{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <div id="contrasena-error" class="error" role="alert">
+          @if (contrasena.invalid && (contrasena.touched || contrasena.dirty)) {
+            @if (contrasena.hasError('required')) {
+              Escribe tu contraseña.
+            } @else {
+              La contraseña debe tener más de 6 caracteres, con al menos una mayúscula, una
+              minúscula y un número, sin caracteres especiales.
+            }
+          }
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Iniciar sesión</button>
+    </form>
+
+    <p class="auth-footer">
+      ¿No tienes cuenta? <a routerLink="/registro">Regístrate</a>
+    </p>
+    <p class="auth-back"><a routerLink="/">← Volver al inicio</a></p>
+  </div>
+</section>

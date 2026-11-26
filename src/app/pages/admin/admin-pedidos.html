@@ -1,0 +1,44 @@
+<div class="panel-card">
+  <h2 class="panel-titulo">Pedidos</h2>
+
+  @if (datos.pedidos().length === 0) {
+    <p class="vacio">No hay pedidos.</p>
+  } @else {
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">N.º</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Total</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Cambiar estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of datos.pedidos(); track p.id) {
+            <tr>
+              <td>#{{ p.id }}</td>
+              <td>{{ p.cliente }}</td>
+              <td>{{ p.producto }}</td>
+              <td>${{ p.total }} MXN</td>
+              <td><span [class]="clase(p.estado)">{{ p.estado }}</span></td>
+              <td>
+                <select
+                  class="select-estado"
+                  [attr.aria-label]="'Estado del pedido ' + p.id"
+                  (change)="cambiarEstado(p, $event)"
+                >
+                  @for (e of estados; track e) {
+                    <option [value]="e" [selected]="e === p.estado">{{ e }}</option>
+                  }
+                </select>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

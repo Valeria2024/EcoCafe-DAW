@@ -1,0 +1,153 @@
+<div class="panel-card">
+  <h2 class="panel-titulo">Agregar empleado</h2>
+  <p class="panel-ayuda">
+    Asigna el ID (8 dígitos) y la contraseña (8 caracteres) con los que el empleado entrará.
+  </p>
+
+  @if (mensajeExito()) {
+    <div class="alert alert-ok" role="status">{{ mensajeExito() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="agregar()" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="emp-nombre">Nombre</label>
+        <input
+          id="emp-nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Nombre"
+          [attr.aria-invalid]="nombre.invalid && (nombre.touched || nombre.dirty)"
+          aria-describedby="emp-nombre-error"
+        />
+        <div id="emp-nombre-error" class="error" role="alert">
+          @if (nombre.invalid && (nombre.touched || nombre.dirty)) {
+            @if (nombre.hasError('required')) {
+              Escribe el nombre.
+            } @else {
+              Solo se permiten letras.
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="emp-apellidos">Apellidos</label>
+        <input
+          id="emp-apellidos"
+          type="text"
+          formControlName="apellidos"
+          placeholder="Apellidos"
+          [attr.aria-invalid]="apellidos.invalid && (apellidos.touched || apellidos.dirty)"
+          aria-describedby="emp-apellidos-error"
+        />
+        <div id="emp-apellidos-error" class="error" role="alert">
+          @if (apellidos.invalid && (apellidos.touched || apellidos.dirty)) {
+            @if (apellidos.hasError('required')) {
+              Escribe los apellidos.
+            } @else {
+              Solo se permiten letras.
+            }
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="emp-id">ID de empleado</label>
+        <input
+          id="emp-id"
+          type="text"
+          inputmode="numeric"
+          formControlName="idEmpleado"
+          placeholder="8 dígitos"
+          autocomplete="off"
+          [attr.maxlength]="largoId"
+          (input)="soloDigitos($event)"
+          [attr.aria-invalid]="idEmpleado.invalid && (idEmpleado.touched || idEmpleado.dirty)"
+          aria-describedby="emp-id-error"
+        />
+        <div id="emp-id-error" class="error" role="alert">
+          @if (idEmpleado.invalid && (idEmpleado.touched || idEmpleado.dirty)) {
+            @if (idEmpleado.hasError('required')) {
+              Escribe el ID de empleado.
+            } @else if (idEmpleado.hasError('duplicado')) {
+              Ya existe un empleado con ese ID.
+            } @else {
+              El ID debe tener exactamente 8 dígitos (solo números).
+            }
+          }
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="emp-contrasena">Contraseña</label>
+        <div class="input-group">
+          <input
+            id="emp-contrasena"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            formControlName="contrasena"
+            placeholder="8 caracteres"
+            autocomplete="new-password"
+            [attr.maxlength]="largoContrasena"
+            [attr.aria-invalid]="contrasena.invalid && (contrasena.touched || contrasena.dirty)"
+            aria-describedby="emp-contrasena-error"
+          />
+          <button
+            type="button"
+            class="btn-toggle"
+            (click)="alternarContrasena()"
+            [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            {{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+        <div id="emp-contrasena-error" class="error" role="alert">
+          @if (contrasena.invalid && (contrasena.touched || contrasena.dirty)) {
+            @if (contrasena.hasError('required')) {
+              Escribe la contraseña.
+            } @else {
+              La contraseña debe tener exactamente 8 caracteres (sin espacios).
+            }
+          }
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-primary btn-auto">Agregar empleado</button>
+  </form>
+</div>
+
+<div class="panel-card">
+  <h2 class="panel-titulo">Empleados registrados</h2>
+
+  @if (datos.empleados().length === 0) {
+    <p class="vacio">No hay empleados registrados.</p>
+  } @else {
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">ID de empleado</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Apellidos</th>
+            <th scope="col"><span class="sr-only">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of datos.empleados(); track e.idEmpleado) {
+            <tr>
+              <td>{{ e.idEmpleado }}</td>
+              <td>{{ e.nombre }}</td>
+              <td>{{ e.apellidos }}</td>
+              <td class="acciones">
+                <button type="button" class="btn-peligro" (click)="eliminar(e)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
